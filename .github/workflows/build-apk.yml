@@ -26,8 +26,7 @@ jobs:
       - name: Generate Android project and enable Internet permission
         run: |
           flutter create . --platforms=android --org com.farm --project-name feedhopper_app
-          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>
-    <application|' android/app/src/main/AndroidManifest.xml
+          python3 -c 'p="android/app/src/main/AndroidManifest.xml"; s=open(p).read(); open(p,"w").write(s.replace("<application", "<uses-permission android:name=\"android.permission.INTERNET\"/>\n    <application", 1))'
           flutter pub get
 
       - name: Build Release APK
